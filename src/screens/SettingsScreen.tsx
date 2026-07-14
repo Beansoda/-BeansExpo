@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { AppHeader } from '@/components/layout/AppHeader';
@@ -9,6 +9,9 @@ import { AppText } from '@/components/ui/AppText';
 import { Divider } from '@/components/ui/Divider';
 import { useToast } from '@/hooks/useToast';
 import { useAppStore } from '@/store/appStore';
+import { useReadinessStore } from '@/store/readinessStore';
+import { useWorkoutSessionStore } from '@/store/workoutSessionStore';
+import { useWorkoutStore } from '@/store/workoutStore';
 import { theme } from '@/theme';
 
 interface SettingRowProps {
@@ -41,6 +44,35 @@ export function SettingsScreen() {
   const preferredTheme = useAppStore((state) => state.preferredTheme);
   const reduceMotion = useAppStore((state) => state.reduceMotion);
   const setReduceMotion = useAppStore((state) => state.setReduceMotion);
+  const clearTodayReadiness = useReadinessStore(
+    (state) => state.clearTodayReadiness,
+  );
+  const clearTodayWorkout = useWorkoutStore((state) => state.clearTodayWorkout);
+  const clearSession = useWorkoutSessionStore((state) => state.clearSession);
+
+  const confirmResetReadiness = () => {
+    Alert.alert(
+      'Reset today’s readiness?',
+      'This clears today’s check-in and workout plan only. Your profile stays unchanged.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Reset',
+          style: 'destructive',
+          onPress: async () => {
+            await clearTodayReadiness();
+            await clearTodayWorkout();
+            clearSession();
+            showToast({
+              title: 'Readiness reset',
+              message: 'Home is ready for a new check-in.',
+              variant: 'success',
+            });
+          },
+        },
+      ],
+    );
+  };
 
   return (
     <SafeAreaScreen scroll testID="settings-screen">
@@ -72,6 +104,23 @@ export function SettingsScreen() {
           <SettingRow title="版本" value="1.0.0-foundation" />
         </AppCard>
       </Section>
+
+      {__DEV__ ? (
+        <Section
+          title="Developer Testing"
+          subtitle="Local tools for Sprint 3 readiness QA. Not shown in production builds."
+        >
+          <AppCard animated={false}>
+            <SettingRow
+              title="Reset today's readiness"
+              value="Clear check-in"
+              onPress={confirmResetReadiness}
+              testID="setting-reset-readiness"
+            />
+          </AppCard>
+        </Section>
+      ) : null}
+
       <View style={styles.spacer} />
     </SafeAreaScreen>
   );

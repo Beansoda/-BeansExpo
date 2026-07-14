@@ -6,6 +6,7 @@ describe('appStore', () => {
       hasCompletedOnboarding: false,
       preferredTheme: 'dark',
       reduceMotion: false,
+      hasHydrated: true,
     });
   });
 

@@ -69,8 +69,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   right: {
-    width: 56,
+    minWidth: 56,
+    maxWidth: 120,
     alignItems: 'flex-end',
+    flexShrink: 0,
   },
   title: {
     textAlign: 'center',

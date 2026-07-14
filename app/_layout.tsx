@@ -20,13 +20,7 @@ export default function RootLayout() {
               contentStyle: { backgroundColor: theme.colors.background },
               animation: 'fade',
             }}
-          >
-            <Stack.Screen name="index" />
-            <Stack.Screen name="welcome" />
-            <Stack.Screen name="onboarding" />
-            <Stack.Screen name="home" />
-            <Stack.Screen name="settings" />
-          </Stack>
+          />
           <ToastHost />
         </ToastProvider>
       </SafeAreaProvider>

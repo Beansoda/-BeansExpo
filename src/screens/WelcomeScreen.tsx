@@ -19,7 +19,7 @@ export function WelcomeScreen() {
             label="开始"
             accessibilityLabel="开始"
             testID="welcome-start"
-            onPress={() => router.push('/onboarding')}
+            onPress={() => router.push('/onboarding/gender')}
           />
         </BottomActionBar>
       }

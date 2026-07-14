@@ -16,11 +16,11 @@ beforeEach(() => {
 });
 
 describe('WelcomeScreen', () => {
-  it('navigates to onboarding when start is pressed', async () => {
+  it('navigates to onboarding gender when start is pressed', async () => {
     await renderWithProviders(<WelcomeScreen />);
 
     await fireEvent.press(screen.getByTestId('welcome-start'));
 
-    expect(push).toHaveBeenCalledWith('/onboarding');
+    expect(push).toHaveBeenCalledWith('/onboarding/gender');
   });
 });
