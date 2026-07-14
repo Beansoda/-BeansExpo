@@ -4,7 +4,7 @@
     "slug": "BeansExpo",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icons/icon.png",
     "scheme": "beansexpo",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
@@ -21,14 +21,14 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#0A0A0B",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/icons/android-icon-foreground.png",
+        "backgroundImage": "./assets/icons/android-icon-background.png",
+        "monochromeImage": "./assets/icons/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png",
+      "favicon": "./assets/icons/favicon.png",
       "bundler": "metro"
     }
   }
